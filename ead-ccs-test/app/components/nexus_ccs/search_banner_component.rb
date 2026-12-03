@@ -29,7 +29,7 @@ module NexusCcs
     end
 
     def controllers
-      { controller: "select-dropdown", "select-dropdown-selector-value": "select.search-field" }
+      { controller: "select-dropdown search-term", "select-dropdown-selector-value": "select.search-field" }
     end
 
     def summary

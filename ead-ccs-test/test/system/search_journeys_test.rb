@@ -19,6 +19,29 @@ class SearchJourneysTest < ApplicationSystemTestCase
     assert_selector ".documents-masonry"
   end
 
+  test "the submitted term sits in the search bar as a tag; a new term adds to it and removing the tag starts again, keeping the filters" do
+    visit search_catalog_path(q: "skull", f: { collection_ssim: [ "Medical History Museum" ] })
+
+    within(".search-banner__search") do
+      assert_button "Remove search term skull"
+      assert_equal "", find_field("q").value
+
+      fill_in "q", with: "bone"
+      click_button "Search"
+    end
+    assert_current_path(%r{q=skull\+bone})
+    assert_current_path(/Medical\+History\+Museum/)
+
+    within(".search-banner__search") do
+      click_button "Remove search term skull bone"
+      assert_no_button "Remove search term skull bone"
+      fill_in "q", with: "teeth"
+      click_button "Search"
+    end
+    assert_current_path(%r{q=teeth(&|\z)})
+    assert_current_path(/Medical\+History\+Museum/)
+  end
+
   test "a search with no matches shows the empty state, and its button clears the search" do
     visit search_catalog_path(q: "zzzqxqxnomatch")
     assert_selector ".results-empty .results-empty__title"

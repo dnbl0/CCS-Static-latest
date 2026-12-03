@@ -11,7 +11,7 @@ class SearchBannerTest < ViewComponent::TestCase
     render_banner("/catalog?q=art")
 
     wrapper = page.find(".search-banner__search")
-    assert_equal "select-dropdown", wrapper["data-controller"]
+    assert_equal "select-dropdown search-term", wrapper["data-controller"]
     assert_equal "select.search-field", wrapper["data-select-dropdown-selector-value"]
     assert_nil page.find_link("Advanced Search")["data-blacklight-modal"]
   end

@@ -134,12 +134,20 @@ class ResultsLayoutTest < ActiveSupport::TestCase
     end
   end
 
-  test "the toolbar line is the count and 'for' with the search as a pill" do
+  test "the search term is in the search bar, not a pill: the line is the count, and 'for' only when filters follow" do
     render_constraints(url: "/catalog?q=art", total: 1234)
 
-    assert_selector ".constraints-label", text: "1,234 results for"
-    assert_selector ".applied-filter.query", text: "art"
+    assert_selector ".constraints-label", text: "1,234 results", exact_text: true
+    assert_no_selector ".applied-filter.query"
     assert_no_selector ".catalog_startOverLink"
+  end
+
+  test "filters stay as pills beside the count, with 'for'" do
+    render_constraints(url: "/catalog?q=art&f%5Bcollection_ssim%5D%5B%5D=Grainger+Museum+Collection", total: 7)
+
+    assert_selector ".constraints-label", text: "7 results for"
+    assert_no_selector ".applied-filter.query"
+    assert_selector ".applied-filter", text: "Grainger Museum Collection"
   end
 
   test "with nothing applied the line is just the count, and a single result is singular" do
