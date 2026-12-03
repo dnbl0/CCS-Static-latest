@@ -1,0 +1,45 @@
+/* The submitted search term, shown as a removable tag inside the search bar (search_term_controller.js) */
+.search-term-chip {
+  order: 0;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  align-self: center;
+  height: auto;
+  max-width: 10rem;
+  margin-left: 0.625rem;
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--ccs-cyan-100);
+  color: var(--ccs-navy-1100);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.search-term-chip:hover {
+  background: var(--ccs-cyan-200);
+}
+
+.search-term-chip:focus-visible {
+  outline: 3px solid #0b4ea2;
+  outline-offset: 1px;
+}
+
+.search-term-chip__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-term-chip svg {
+  flex: none;
+}
+
+/* The overlay's form has no box of its own: it is white while it holds a tag */
+.search-overlay__form:has(.search-term-chip) {
+  background: #fff;
+}
