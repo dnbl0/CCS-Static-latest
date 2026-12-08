@@ -12,7 +12,10 @@
       "Bash(awk '{print $NF}')",
       "WebFetch(domain:www.unimelb.edu.au)",
       "Bash(chmod *)",
-      "Bash(python3 *)"
+      "Bash(python3 *)",
+      "mcp__Figma",
+      "mcp__claude_ai_Figma",
+      "mcp__plugin_figma_figma"
     ]
   }
 }
